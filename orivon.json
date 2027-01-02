@@ -1,0 +1,35 @@
+{
+  "id": "io.freetubeapp.freetube.orivon-port",
+  "domain": "freetube.orivonstack.eth",
+  "electron": {
+    "main": "src/main/index.js",
+    "preload": "src/preload/main.js",
+    "page": "dist/index.html",
+    "build": "pnpm run pack"
+  },
+  "capabilities": {
+    "net": {
+      "https": {
+        "connect": [
+          "*:*"
+        ]
+      },
+      "concurrentSockets": 32
+    },
+    "fs": {
+      "quotaBytes": 67108864
+    },
+    "web": {
+      "contexts": [
+        "https://www.youtube.com"
+      ]
+    }
+  },
+  "gate": {
+    "title": "FreeTube",
+    "description": "A private YouTube client",
+    "icon": "_icons/iconColor.png",
+    "address": "freetube.orivonstack.eth"
+  },
+  "ipns": "k51qzi5uqu5dhdec4hp7v8rkef3615rmptylrzzqaqw9nn84gf3ljg1omaf5gv"
+}

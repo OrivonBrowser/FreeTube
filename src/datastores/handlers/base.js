@@ -1,4 +1,5 @@
 import * as db from '../index'
+import { takeWebsiteData } from '../fromWebsite'
 
 class Settings {
   static async find() {
@@ -399,7 +400,9 @@ class SubscriptionCache {
   }
 }
 
-function loadDatastores() {
+async function loadDatastores() {
+  await takeWebsiteData(['settings', 'history', 'profiles', 'playlists', 'search-history', 'subscription-cache']).catch(console.error)
+
   return Promise.allSettled([
     db.settings.loadDatabaseAsync(),
     db.history.loadDatabaseAsync(),
